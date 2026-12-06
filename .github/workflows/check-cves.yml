@@ -10,7 +10,7 @@ jobs:
 
     steps:
     - name: Check out codebase
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     - name: Scan current project
       id: scan
@@ -26,7 +26,7 @@ jobs:
       if: always()
 
     - name: Archive CVE scan results
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: cve-scan-results-${{ github.sha }}-${{ github.run_id }}-${{ github.run_number }}

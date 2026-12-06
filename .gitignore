@@ -26,6 +26,7 @@ _testmain.go
 # Built binaries
 *.exe
 /cli
+/cf/cli
 
 out/
 release/*
@@ -70,3 +71,4 @@ integration/assets/test_plugin/test_plugin
 .vscode
 .secrets
 .vars
+.patch

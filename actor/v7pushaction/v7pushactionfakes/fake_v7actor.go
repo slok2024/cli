@@ -234,12 +234,13 @@ type FakeV7Actor struct {
 		result1 resources.RouteDestination
 		result2 error
 	}
-	MapRouteStub        func(string, string, string) (v7action.Warnings, error)
+	MapRouteStub        func(string, string, string, int) (v7action.Warnings, error)
 	mapRouteMutex       sync.RWMutex
 	mapRouteArgsForCall []struct {
 		arg1 string
 		arg2 string
 		arg3 string
+		arg4 int
 	}
 	mapRouteReturns struct {
 		result1 v7action.Warnings
@@ -1476,20 +1477,21 @@ func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDReturnsOnCall(i int, result
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) MapRoute(arg1 string, arg2 string, arg3 string) (v7action.Warnings, error) {
+func (fake *FakeV7Actor) MapRoute(arg1 string, arg2 string, arg3 string, arg4 int) (v7action.Warnings, error) {
 	fake.mapRouteMutex.Lock()
 	ret, specificReturn := fake.mapRouteReturnsOnCall[len(fake.mapRouteArgsForCall)]
 	fake.mapRouteArgsForCall = append(fake.mapRouteArgsForCall, struct {
 		arg1 string
 		arg2 string
 		arg3 string
-	}{arg1, arg2, arg3})
+		arg4 int
+	}{arg1, arg2, arg3, arg4})
 	stub := fake.MapRouteStub
 	fakeReturns := fake.mapRouteReturns
-	fake.recordInvocation("MapRoute", []interface{}{arg1, arg2, arg3})
+	fake.recordInvocation("MapRoute", []interface{}{arg1, arg2, arg3, arg4})
 	fake.mapRouteMutex.Unlock()
 	if stub != nil {
-		return stub(arg1, arg2, arg3)
+		return stub(arg1, arg2, arg3, arg4)
 	}
 	if specificReturn {
 		return ret.result1, ret.result2
@@ -1503,17 +1505,17 @@ func (fake *FakeV7Actor) MapRouteCallCount() int {
 	return len(fake.mapRouteArgsForCall)
 }
 
-func (fake *FakeV7Actor) MapRouteCalls(stub func(string, string, string) (v7action.Warnings, error)) {
+func (fake *FakeV7Actor) MapRouteCalls(stub func(string, string, string, int) (v7action.Warnings, error)) {
 	fake.mapRouteMutex.Lock()
 	defer fake.mapRouteMutex.Unlock()
 	fake.MapRouteStub = stub
 }
 
-func (fake *FakeV7Actor) MapRouteArgsForCall(i int) (string, string, string) {
+func (fake *FakeV7Actor) MapRouteArgsForCall(i int) (string, string, string, int) {
 	fake.mapRouteMutex.RLock()
 	defer fake.mapRouteMutex.RUnlock()
 	argsForCall := fake.mapRouteArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
 }
 
 func (fake *FakeV7Actor) MapRouteReturns(result1 v7action.Warnings, result2 error) {
@@ -2759,72 +2761,6 @@ func (fake *FakeV7Actor) UploadDropletReturnsOnCall(i int, result1 v7action.Warn
 func (fake *FakeV7Actor) Invocations() map[string][][]interface{} {
 	fake.invocationsMutex.RLock()
 	defer fake.invocationsMutex.RUnlock()
-	fake.createApplicationDropletMutex.RLock()
-	defer fake.createApplicationDropletMutex.RUnlock()
-	fake.createApplicationInSpaceMutex.RLock()
-	defer fake.createApplicationInSpaceMutex.RUnlock()
-	fake.createBitsPackageByApplicationMutex.RLock()
-	defer fake.createBitsPackageByApplicationMutex.RUnlock()
-	fake.createDeploymentMutex.RLock()
-	defer fake.createDeploymentMutex.RUnlock()
-	fake.createDockerPackageByApplicationMutex.RLock()
-	defer fake.createDockerPackageByApplicationMutex.RUnlock()
-	fake.createRouteMutex.RLock()
-	defer fake.createRouteMutex.RUnlock()
-	fake.getApplicationByNameAndSpaceMutex.RLock()
-	defer fake.getApplicationByNameAndSpaceMutex.RUnlock()
-	fake.getApplicationDropletsMutex.RLock()
-	defer fake.getApplicationDropletsMutex.RUnlock()
-	fake.getApplicationRoutesMutex.RLock()
-	defer fake.getApplicationRoutesMutex.RUnlock()
-	fake.getApplicationsByNamesAndSpaceMutex.RLock()
-	defer fake.getApplicationsByNamesAndSpaceMutex.RUnlock()
-	fake.getDefaultDomainMutex.RLock()
-	defer fake.getDefaultDomainMutex.RUnlock()
-	fake.getDomainMutex.RLock()
-	defer fake.getDomainMutex.RUnlock()
-	fake.getRouteByAttributesMutex.RLock()
-	defer fake.getRouteByAttributesMutex.RUnlock()
-	fake.getRouteDestinationByAppGUIDMutex.RLock()
-	defer fake.getRouteDestinationByAppGUIDMutex.RUnlock()
-	fake.mapRouteMutex.RLock()
-	defer fake.mapRouteMutex.RUnlock()
-	fake.pollBuildMutex.RLock()
-	defer fake.pollBuildMutex.RUnlock()
-	fake.pollPackageMutex.RLock()
-	defer fake.pollPackageMutex.RUnlock()
-	fake.pollStartMutex.RLock()
-	defer fake.pollStartMutex.RUnlock()
-	fake.pollStartForDeploymentMutex.RLock()
-	defer fake.pollStartForDeploymentMutex.RUnlock()
-	fake.resourceMatchMutex.RLock()
-	defer fake.resourceMatchMutex.RUnlock()
-	fake.restartApplicationMutex.RLock()
-	defer fake.restartApplicationMutex.RUnlock()
-	fake.scaleProcessByApplicationMutex.RLock()
-	defer fake.scaleProcessByApplicationMutex.RUnlock()
-	fake.setApplicationDropletMutex.RLock()
-	defer fake.setApplicationDropletMutex.RUnlock()
-	fake.setApplicationManifestMutex.RLock()
-	defer fake.setApplicationManifestMutex.RUnlock()
-	fake.setSpaceManifestMutex.RLock()
-	defer fake.setSpaceManifestMutex.RUnlock()
-	fake.stageApplicationPackageMutex.RLock()
-	defer fake.stageApplicationPackageMutex.RUnlock()
-	fake.stopApplicationMutex.RLock()
-	defer fake.stopApplicationMutex.RUnlock()
-	fake.unmapRouteMutex.RLock()
-	defer fake.unmapRouteMutex.RUnlock()
-	fake.updateApplicationMutex.RLock()
-	defer fake.updateApplicationMutex.RUnlock()
-	fake.updateProcessByTypeAndApplicationMutex.RLock()
-	defer fake.updateProcessByTypeAndApplicationMutex.RUnlock()
-	fake.updateRouteMutex.RLock()
-	defer fake.updateRouteMutex.RUnlock()
-	fake.uploadBitsPackageMutex.RLock()
-	defer fake.uploadBitsPackageMutex.RUnlock()
-	fake.uploadDropletMutex.RLock()
-	defer fake.uploadDropletMutex.RUnlock()
 	copiedInvocations := map[string][][]interface{}{}
 	for key, value := range fake.invocations {
 		copiedInvocations[key] = value

@@ -333,6 +333,21 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
+	CreateRoutePolicyStub        func(resources.RoutePolicy) (resources.RoutePolicy, ccv3.Warnings, error)
+	createRoutePolicyMutex       sync.RWMutex
+	createRoutePolicyArgsForCall []struct {
+		arg1 resources.RoutePolicy
+	}
+	createRoutePolicyReturns struct {
+		result1 resources.RoutePolicy
+		result2 ccv3.Warnings
+		result3 error
+	}
+	createRoutePolicyReturnsOnCall map[int]struct {
+		result1 resources.RoutePolicy
+		result2 ccv3.Warnings
+		result3 error
+	}
 	CreateSecurityGroupStub        func(resources.SecurityGroup) (resources.SecurityGroup, ccv3.Warnings, error)
 	createSecurityGroupMutex       sync.RWMutex
 	createSecurityGroupArgsForCall []struct {
@@ -611,6 +626,21 @@ type FakeCloudControllerClient struct {
 		result3 error
 	}
 	deleteRouteBindingReturnsOnCall map[int]struct {
+		result1 ccv3.JobURL
+		result2 ccv3.Warnings
+		result3 error
+	}
+	DeleteRoutePolicyStub        func(string) (ccv3.JobURL, ccv3.Warnings, error)
+	deleteRoutePolicyMutex       sync.RWMutex
+	deleteRoutePolicyArgsForCall []struct {
+		arg1 string
+	}
+	deleteRoutePolicyReturns struct {
+		result1 ccv3.JobURL
+		result2 ccv3.Warnings
+		result3 error
+	}
+	deleteRoutePolicyReturnsOnCall map[int]struct {
 		result1 ccv3.JobURL
 		result2 ccv3.Warnings
 		result3 error
@@ -1495,6 +1525,23 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
+	GetRoutePoliciesStub        func(...ccv3.Query) ([]resources.RoutePolicy, ccv3.IncludedResources, ccv3.Warnings, error)
+	getRoutePoliciesMutex       sync.RWMutex
+	getRoutePoliciesArgsForCall []struct {
+		arg1 []ccv3.Query
+	}
+	getRoutePoliciesReturns struct {
+		result1 []resources.RoutePolicy
+		result2 ccv3.IncludedResources
+		result3 ccv3.Warnings
+		result4 error
+	}
+	getRoutePoliciesReturnsOnCall map[int]struct {
+		result1 []resources.RoutePolicy
+		result2 ccv3.IncludedResources
+		result3 ccv3.Warnings
+		result4 error
+	}
 	GetRoutesStub        func(...ccv3.Query) ([]resources.Route, ccv3.Warnings, error)
 	getRoutesMutex       sync.RWMutex
 	getRoutesArgsForCall []struct {
@@ -1598,6 +1645,21 @@ type FakeCloudControllerClient struct {
 	}
 	getServiceCredentialBindingsReturnsOnCall map[int]struct {
 		result1 []resources.ServiceCredentialBinding
+		result2 ccv3.Warnings
+		result3 error
+	}
+	GetServiceInstanceByGUIDStub        func(string) (resources.ServiceInstance, ccv3.Warnings, error)
+	getServiceInstanceByGUIDMutex       sync.RWMutex
+	getServiceInstanceByGUIDArgsForCall []struct {
+		arg1 string
+	}
+	getServiceInstanceByGUIDReturns struct {
+		result1 resources.ServiceInstance
+		result2 ccv3.Warnings
+		result3 error
+	}
+	getServiceInstanceByGUIDReturnsOnCall map[int]struct {
+		result1 resources.ServiceInstance
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -1991,12 +2053,13 @@ type FakeCloudControllerClient struct {
 		result2 *http.Response
 		result3 error
 	}
-	MapRouteStub        func(string, string, string) (ccv3.Warnings, error)
+	MapRouteStub        func(string, string, string, int) (ccv3.Warnings, error)
 	mapRouteMutex       sync.RWMutex
 	mapRouteArgsForCall []struct {
 		arg1 string
 		arg2 string
 		arg3 string
+		arg4 int
 	}
 	mapRouteReturns struct {
 		result1 ccv3.Warnings
@@ -2706,6 +2769,23 @@ type FakeCloudControllerClient struct {
 	}
 	updateSpaceQuotaReturnsOnCall map[int]struct {
 		result1 resources.SpaceQuota
+		result2 ccv3.Warnings
+		result3 error
+	}
+	UpdateStackStub        func(string, string, string) (resources.Stack, ccv3.Warnings, error)
+	updateStackMutex       sync.RWMutex
+	updateStackArgsForCall []struct {
+		arg1 string
+		arg2 string
+		arg3 string
+	}
+	updateStackReturns struct {
+		result1 resources.Stack
+		result2 ccv3.Warnings
+		result3 error
+	}
+	updateStackReturnsOnCall map[int]struct {
+		result1 resources.Stack
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -4221,6 +4301,73 @@ func (fake *FakeCloudControllerClient) CreateRouteBindingReturnsOnCall(i int, re
 	}{result1, result2, result3}
 }
 
+func (fake *FakeCloudControllerClient) CreateRoutePolicy(arg1 resources.RoutePolicy) (resources.RoutePolicy, ccv3.Warnings, error) {
+	fake.createRoutePolicyMutex.Lock()
+	ret, specificReturn := fake.createRoutePolicyReturnsOnCall[len(fake.createRoutePolicyArgsForCall)]
+	fake.createRoutePolicyArgsForCall = append(fake.createRoutePolicyArgsForCall, struct {
+		arg1 resources.RoutePolicy
+	}{arg1})
+	stub := fake.CreateRoutePolicyStub
+	fakeReturns := fake.createRoutePolicyReturns
+	fake.recordInvocation("CreateRoutePolicy", []interface{}{arg1})
+	fake.createRoutePolicyMutex.Unlock()
+	if stub != nil {
+		return stub(arg1)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2, ret.result3
+	}
+	return fakeReturns.result1, fakeReturns.result2, fakeReturns.result3
+}
+
+func (fake *FakeCloudControllerClient) CreateRoutePolicyCallCount() int {
+	fake.createRoutePolicyMutex.RLock()
+	defer fake.createRoutePolicyMutex.RUnlock()
+	return len(fake.createRoutePolicyArgsForCall)
+}
+
+func (fake *FakeCloudControllerClient) CreateRoutePolicyCalls(stub func(resources.RoutePolicy) (resources.RoutePolicy, ccv3.Warnings, error)) {
+	fake.createRoutePolicyMutex.Lock()
+	defer fake.createRoutePolicyMutex.Unlock()
+	fake.CreateRoutePolicyStub = stub
+}
+
+func (fake *FakeCloudControllerClient) CreateRoutePolicyArgsForCall(i int) resources.RoutePolicy {
+	fake.createRoutePolicyMutex.RLock()
+	defer fake.createRoutePolicyMutex.RUnlock()
+	argsForCall := fake.createRoutePolicyArgsForCall[i]
+	return argsForCall.arg1
+}
+
+func (fake *FakeCloudControllerClient) CreateRoutePolicyReturns(result1 resources.RoutePolicy, result2 ccv3.Warnings, result3 error) {
+	fake.createRoutePolicyMutex.Lock()
+	defer fake.createRoutePolicyMutex.Unlock()
+	fake.CreateRoutePolicyStub = nil
+	fake.createRoutePolicyReturns = struct {
+		result1 resources.RoutePolicy
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
+func (fake *FakeCloudControllerClient) CreateRoutePolicyReturnsOnCall(i int, result1 resources.RoutePolicy, result2 ccv3.Warnings, result3 error) {
+	fake.createRoutePolicyMutex.Lock()
+	defer fake.createRoutePolicyMutex.Unlock()
+	fake.CreateRoutePolicyStub = nil
+	if fake.createRoutePolicyReturnsOnCall == nil {
+		fake.createRoutePolicyReturnsOnCall = make(map[int]struct {
+			result1 resources.RoutePolicy
+			result2 ccv3.Warnings
+			result3 error
+		})
+	}
+	fake.createRoutePolicyReturnsOnCall[i] = struct {
+		result1 resources.RoutePolicy
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
 func (fake *FakeCloudControllerClient) CreateSecurityGroup(arg1 resources.SecurityGroup) (resources.SecurityGroup, ccv3.Warnings, error) {
 	fake.createSecurityGroupMutex.Lock()
 	ret, specificReturn := fake.createSecurityGroupReturnsOnCall[len(fake.createSecurityGroupArgsForCall)]
@@ -5482,6 +5629,73 @@ func (fake *FakeCloudControllerClient) DeleteRouteBindingReturnsOnCall(i int, re
 		})
 	}
 	fake.deleteRouteBindingReturnsOnCall[i] = struct {
+		result1 ccv3.JobURL
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
+func (fake *FakeCloudControllerClient) DeleteRoutePolicy(arg1 string) (ccv3.JobURL, ccv3.Warnings, error) {
+	fake.deleteRoutePolicyMutex.Lock()
+	ret, specificReturn := fake.deleteRoutePolicyReturnsOnCall[len(fake.deleteRoutePolicyArgsForCall)]
+	fake.deleteRoutePolicyArgsForCall = append(fake.deleteRoutePolicyArgsForCall, struct {
+		arg1 string
+	}{arg1})
+	stub := fake.DeleteRoutePolicyStub
+	fakeReturns := fake.deleteRoutePolicyReturns
+	fake.recordInvocation("DeleteRoutePolicy", []interface{}{arg1})
+	fake.deleteRoutePolicyMutex.Unlock()
+	if stub != nil {
+		return stub(arg1)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2, ret.result3
+	}
+	return fakeReturns.result1, fakeReturns.result2, fakeReturns.result3
+}
+
+func (fake *FakeCloudControllerClient) DeleteRoutePolicyCallCount() int {
+	fake.deleteRoutePolicyMutex.RLock()
+	defer fake.deleteRoutePolicyMutex.RUnlock()
+	return len(fake.deleteRoutePolicyArgsForCall)
+}
+
+func (fake *FakeCloudControllerClient) DeleteRoutePolicyCalls(stub func(string) (ccv3.JobURL, ccv3.Warnings, error)) {
+	fake.deleteRoutePolicyMutex.Lock()
+	defer fake.deleteRoutePolicyMutex.Unlock()
+	fake.DeleteRoutePolicyStub = stub
+}
+
+func (fake *FakeCloudControllerClient) DeleteRoutePolicyArgsForCall(i int) string {
+	fake.deleteRoutePolicyMutex.RLock()
+	defer fake.deleteRoutePolicyMutex.RUnlock()
+	argsForCall := fake.deleteRoutePolicyArgsForCall[i]
+	return argsForCall.arg1
+}
+
+func (fake *FakeCloudControllerClient) DeleteRoutePolicyReturns(result1 ccv3.JobURL, result2 ccv3.Warnings, result3 error) {
+	fake.deleteRoutePolicyMutex.Lock()
+	defer fake.deleteRoutePolicyMutex.Unlock()
+	fake.DeleteRoutePolicyStub = nil
+	fake.deleteRoutePolicyReturns = struct {
+		result1 ccv3.JobURL
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
+func (fake *FakeCloudControllerClient) DeleteRoutePolicyReturnsOnCall(i int, result1 ccv3.JobURL, result2 ccv3.Warnings, result3 error) {
+	fake.deleteRoutePolicyMutex.Lock()
+	defer fake.deleteRoutePolicyMutex.Unlock()
+	fake.DeleteRoutePolicyStub = nil
+	if fake.deleteRoutePolicyReturnsOnCall == nil {
+		fake.deleteRoutePolicyReturnsOnCall = make(map[int]struct {
+			result1 ccv3.JobURL
+			result2 ccv3.Warnings
+			result3 error
+		})
+	}
+	fake.deleteRoutePolicyReturnsOnCall[i] = struct {
 		result1 ccv3.JobURL
 		result2 ccv3.Warnings
 		result3 error
@@ -9369,6 +9583,76 @@ func (fake *FakeCloudControllerClient) GetRouteDestinationsReturnsOnCall(i int, 
 	}{result1, result2, result3}
 }
 
+func (fake *FakeCloudControllerClient) GetRoutePolicies(arg1 ...ccv3.Query) ([]resources.RoutePolicy, ccv3.IncludedResources, ccv3.Warnings, error) {
+	fake.getRoutePoliciesMutex.Lock()
+	ret, specificReturn := fake.getRoutePoliciesReturnsOnCall[len(fake.getRoutePoliciesArgsForCall)]
+	fake.getRoutePoliciesArgsForCall = append(fake.getRoutePoliciesArgsForCall, struct {
+		arg1 []ccv3.Query
+	}{arg1})
+	stub := fake.GetRoutePoliciesStub
+	fakeReturns := fake.getRoutePoliciesReturns
+	fake.recordInvocation("GetRoutePolicies", []interface{}{arg1})
+	fake.getRoutePoliciesMutex.Unlock()
+	if stub != nil {
+		return stub(arg1...)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2, ret.result3, ret.result4
+	}
+	return fakeReturns.result1, fakeReturns.result2, fakeReturns.result3, fakeReturns.result4
+}
+
+func (fake *FakeCloudControllerClient) GetRoutePoliciesCallCount() int {
+	fake.getRoutePoliciesMutex.RLock()
+	defer fake.getRoutePoliciesMutex.RUnlock()
+	return len(fake.getRoutePoliciesArgsForCall)
+}
+
+func (fake *FakeCloudControllerClient) GetRoutePoliciesCalls(stub func(...ccv3.Query) ([]resources.RoutePolicy, ccv3.IncludedResources, ccv3.Warnings, error)) {
+	fake.getRoutePoliciesMutex.Lock()
+	defer fake.getRoutePoliciesMutex.Unlock()
+	fake.GetRoutePoliciesStub = stub
+}
+
+func (fake *FakeCloudControllerClient) GetRoutePoliciesArgsForCall(i int) []ccv3.Query {
+	fake.getRoutePoliciesMutex.RLock()
+	defer fake.getRoutePoliciesMutex.RUnlock()
+	argsForCall := fake.getRoutePoliciesArgsForCall[i]
+	return argsForCall.arg1
+}
+
+func (fake *FakeCloudControllerClient) GetRoutePoliciesReturns(result1 []resources.RoutePolicy, result2 ccv3.IncludedResources, result3 ccv3.Warnings, result4 error) {
+	fake.getRoutePoliciesMutex.Lock()
+	defer fake.getRoutePoliciesMutex.Unlock()
+	fake.GetRoutePoliciesStub = nil
+	fake.getRoutePoliciesReturns = struct {
+		result1 []resources.RoutePolicy
+		result2 ccv3.IncludedResources
+		result3 ccv3.Warnings
+		result4 error
+	}{result1, result2, result3, result4}
+}
+
+func (fake *FakeCloudControllerClient) GetRoutePoliciesReturnsOnCall(i int, result1 []resources.RoutePolicy, result2 ccv3.IncludedResources, result3 ccv3.Warnings, result4 error) {
+	fake.getRoutePoliciesMutex.Lock()
+	defer fake.getRoutePoliciesMutex.Unlock()
+	fake.GetRoutePoliciesStub = nil
+	if fake.getRoutePoliciesReturnsOnCall == nil {
+		fake.getRoutePoliciesReturnsOnCall = make(map[int]struct {
+			result1 []resources.RoutePolicy
+			result2 ccv3.IncludedResources
+			result3 ccv3.Warnings
+			result4 error
+		})
+	}
+	fake.getRoutePoliciesReturnsOnCall[i] = struct {
+		result1 []resources.RoutePolicy
+		result2 ccv3.IncludedResources
+		result3 ccv3.Warnings
+		result4 error
+	}{result1, result2, result3, result4}
+}
+
 func (fake *FakeCloudControllerClient) GetRoutes(arg1 ...ccv3.Query) ([]resources.Route, ccv3.Warnings, error) {
 	fake.getRoutesMutex.Lock()
 	ret, specificReturn := fake.getRoutesReturnsOnCall[len(fake.getRoutesArgsForCall)]
@@ -9834,6 +10118,73 @@ func (fake *FakeCloudControllerClient) GetServiceCredentialBindingsReturnsOnCall
 	}
 	fake.getServiceCredentialBindingsReturnsOnCall[i] = struct {
 		result1 []resources.ServiceCredentialBinding
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
+func (fake *FakeCloudControllerClient) GetServiceInstanceByGUID(arg1 string) (resources.ServiceInstance, ccv3.Warnings, error) {
+	fake.getServiceInstanceByGUIDMutex.Lock()
+	ret, specificReturn := fake.getServiceInstanceByGUIDReturnsOnCall[len(fake.getServiceInstanceByGUIDArgsForCall)]
+	fake.getServiceInstanceByGUIDArgsForCall = append(fake.getServiceInstanceByGUIDArgsForCall, struct {
+		arg1 string
+	}{arg1})
+	stub := fake.GetServiceInstanceByGUIDStub
+	fakeReturns := fake.getServiceInstanceByGUIDReturns
+	fake.recordInvocation("GetServiceInstanceByGUID", []interface{}{arg1})
+	fake.getServiceInstanceByGUIDMutex.Unlock()
+	if stub != nil {
+		return stub(arg1)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2, ret.result3
+	}
+	return fakeReturns.result1, fakeReturns.result2, fakeReturns.result3
+}
+
+func (fake *FakeCloudControllerClient) GetServiceInstanceByGUIDCallCount() int {
+	fake.getServiceInstanceByGUIDMutex.RLock()
+	defer fake.getServiceInstanceByGUIDMutex.RUnlock()
+	return len(fake.getServiceInstanceByGUIDArgsForCall)
+}
+
+func (fake *FakeCloudControllerClient) GetServiceInstanceByGUIDCalls(stub func(string) (resources.ServiceInstance, ccv3.Warnings, error)) {
+	fake.getServiceInstanceByGUIDMutex.Lock()
+	defer fake.getServiceInstanceByGUIDMutex.Unlock()
+	fake.GetServiceInstanceByGUIDStub = stub
+}
+
+func (fake *FakeCloudControllerClient) GetServiceInstanceByGUIDArgsForCall(i int) string {
+	fake.getServiceInstanceByGUIDMutex.RLock()
+	defer fake.getServiceInstanceByGUIDMutex.RUnlock()
+	argsForCall := fake.getServiceInstanceByGUIDArgsForCall[i]
+	return argsForCall.arg1
+}
+
+func (fake *FakeCloudControllerClient) GetServiceInstanceByGUIDReturns(result1 resources.ServiceInstance, result2 ccv3.Warnings, result3 error) {
+	fake.getServiceInstanceByGUIDMutex.Lock()
+	defer fake.getServiceInstanceByGUIDMutex.Unlock()
+	fake.GetServiceInstanceByGUIDStub = nil
+	fake.getServiceInstanceByGUIDReturns = struct {
+		result1 resources.ServiceInstance
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
+func (fake *FakeCloudControllerClient) GetServiceInstanceByGUIDReturnsOnCall(i int, result1 resources.ServiceInstance, result2 ccv3.Warnings, result3 error) {
+	fake.getServiceInstanceByGUIDMutex.Lock()
+	defer fake.getServiceInstanceByGUIDMutex.Unlock()
+	fake.GetServiceInstanceByGUIDStub = nil
+	if fake.getServiceInstanceByGUIDReturnsOnCall == nil {
+		fake.getServiceInstanceByGUIDReturnsOnCall = make(map[int]struct {
+			result1 resources.ServiceInstance
+			result2 ccv3.Warnings
+			result3 error
+		})
+	}
+	fake.getServiceInstanceByGUIDReturnsOnCall[i] = struct {
+		result1 resources.ServiceInstance
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -11542,20 +11893,21 @@ func (fake *FakeCloudControllerClient) MakeRequestSendReceiveRawReturnsOnCall(i 
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) MapRoute(arg1 string, arg2 string, arg3 string) (ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) MapRoute(arg1 string, arg2 string, arg3 string, arg4 int) (ccv3.Warnings, error) {
 	fake.mapRouteMutex.Lock()
 	ret, specificReturn := fake.mapRouteReturnsOnCall[len(fake.mapRouteArgsForCall)]
 	fake.mapRouteArgsForCall = append(fake.mapRouteArgsForCall, struct {
 		arg1 string
 		arg2 string
 		arg3 string
-	}{arg1, arg2, arg3})
+		arg4 int
+	}{arg1, arg2, arg3, arg4})
 	stub := fake.MapRouteStub
 	fakeReturns := fake.mapRouteReturns
-	fake.recordInvocation("MapRoute", []interface{}{arg1, arg2, arg3})
+	fake.recordInvocation("MapRoute", []interface{}{arg1, arg2, arg3, arg4})
 	fake.mapRouteMutex.Unlock()
 	if stub != nil {
-		return stub(arg1, arg2, arg3)
+		return stub(arg1, arg2, arg3, arg4)
 	}
 	if specificReturn {
 		return ret.result1, ret.result2
@@ -11569,17 +11921,17 @@ func (fake *FakeCloudControllerClient) MapRouteCallCount() int {
 	return len(fake.mapRouteArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) MapRouteCalls(stub func(string, string, string) (ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) MapRouteCalls(stub func(string, string, string, int) (ccv3.Warnings, error)) {
 	fake.mapRouteMutex.Lock()
 	defer fake.mapRouteMutex.Unlock()
 	fake.MapRouteStub = stub
 }
 
-func (fake *FakeCloudControllerClient) MapRouteArgsForCall(i int) (string, string, string) {
+func (fake *FakeCloudControllerClient) MapRouteArgsForCall(i int) (string, string, string, int) {
 	fake.mapRouteMutex.RLock()
 	defer fake.mapRouteMutex.RUnlock()
 	argsForCall := fake.mapRouteArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
 }
 
 func (fake *FakeCloudControllerClient) MapRouteReturns(result1 ccv3.Warnings, result2 error) {
@@ -14785,6 +15137,75 @@ func (fake *FakeCloudControllerClient) UpdateSpaceQuotaReturnsOnCall(i int, resu
 	}{result1, result2, result3}
 }
 
+func (fake *FakeCloudControllerClient) UpdateStack(arg1 string, arg2 string, arg3 string) (resources.Stack, ccv3.Warnings, error) {
+	fake.updateStackMutex.Lock()
+	ret, specificReturn := fake.updateStackReturnsOnCall[len(fake.updateStackArgsForCall)]
+	fake.updateStackArgsForCall = append(fake.updateStackArgsForCall, struct {
+		arg1 string
+		arg2 string
+		arg3 string
+	}{arg1, arg2, arg3})
+	stub := fake.UpdateStackStub
+	fakeReturns := fake.updateStackReturns
+	fake.recordInvocation("UpdateStack", []interface{}{arg1, arg2, arg3})
+	fake.updateStackMutex.Unlock()
+	if stub != nil {
+		return stub(arg1, arg2, arg3)
+	}
+	if specificReturn {
+		return ret.result1, ret.result2, ret.result3
+	}
+	return fakeReturns.result1, fakeReturns.result2, fakeReturns.result3
+}
+
+func (fake *FakeCloudControllerClient) UpdateStackCallCount() int {
+	fake.updateStackMutex.RLock()
+	defer fake.updateStackMutex.RUnlock()
+	return len(fake.updateStackArgsForCall)
+}
+
+func (fake *FakeCloudControllerClient) UpdateStackCalls(stub func(string, string, string) (resources.Stack, ccv3.Warnings, error)) {
+	fake.updateStackMutex.Lock()
+	defer fake.updateStackMutex.Unlock()
+	fake.UpdateStackStub = stub
+}
+
+func (fake *FakeCloudControllerClient) UpdateStackArgsForCall(i int) (string, string, string) {
+	fake.updateStackMutex.RLock()
+	defer fake.updateStackMutex.RUnlock()
+	argsForCall := fake.updateStackArgsForCall[i]
+	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+}
+
+func (fake *FakeCloudControllerClient) UpdateStackReturns(result1 resources.Stack, result2 ccv3.Warnings, result3 error) {
+	fake.updateStackMutex.Lock()
+	defer fake.updateStackMutex.Unlock()
+	fake.UpdateStackStub = nil
+	fake.updateStackReturns = struct {
+		result1 resources.Stack
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
+func (fake *FakeCloudControllerClient) UpdateStackReturnsOnCall(i int, result1 resources.Stack, result2 ccv3.Warnings, result3 error) {
+	fake.updateStackMutex.Lock()
+	defer fake.updateStackMutex.Unlock()
+	fake.UpdateStackStub = nil
+	if fake.updateStackReturnsOnCall == nil {
+		fake.updateStackReturnsOnCall = make(map[int]struct {
+			result1 resources.Stack
+			result2 ccv3.Warnings
+			result3 error
+		})
+	}
+	fake.updateStackReturnsOnCall[i] = struct {
+		result1 resources.Stack
+		result2 ccv3.Warnings
+		result3 error
+	}{result1, result2, result3}
+}
+
 func (fake *FakeCloudControllerClient) UpdateTaskCancel(arg1 string) (resources.Task, ccv3.Warnings, error) {
 	fake.updateTaskCancelMutex.Lock()
 	ret, specificReturn := fake.updateTaskCancelReturnsOnCall[len(fake.updateTaskCancelArgsForCall)]
@@ -15197,376 +15618,6 @@ func (fake *FakeCloudControllerClient) WhoAmIReturnsOnCall(i int, result1 resour
 func (fake *FakeCloudControllerClient) Invocations() map[string][][]interface{} {
 	fake.invocationsMutex.RLock()
 	defer fake.invocationsMutex.RUnlock()
-	fake.applyOrganizationQuotaMutex.RLock()
-	defer fake.applyOrganizationQuotaMutex.RUnlock()
-	fake.applySpaceQuotaMutex.RLock()
-	defer fake.applySpaceQuotaMutex.RUnlock()
-	fake.cancelDeploymentMutex.RLock()
-	defer fake.cancelDeploymentMutex.RUnlock()
-	fake.checkRouteMutex.RLock()
-	defer fake.checkRouteMutex.RUnlock()
-	fake.continueDeploymentMutex.RLock()
-	defer fake.continueDeploymentMutex.RUnlock()
-	fake.copyPackageMutex.RLock()
-	defer fake.copyPackageMutex.RUnlock()
-	fake.createApplicationMutex.RLock()
-	defer fake.createApplicationMutex.RUnlock()
-	fake.createApplicationDeploymentMutex.RLock()
-	defer fake.createApplicationDeploymentMutex.RUnlock()
-	fake.createApplicationProcessScaleMutex.RLock()
-	defer fake.createApplicationProcessScaleMutex.RUnlock()
-	fake.createApplicationTaskMutex.RLock()
-	defer fake.createApplicationTaskMutex.RUnlock()
-	fake.createBuildMutex.RLock()
-	defer fake.createBuildMutex.RUnlock()
-	fake.createBuildpackMutex.RLock()
-	defer fake.createBuildpackMutex.RUnlock()
-	fake.createDomainMutex.RLock()
-	defer fake.createDomainMutex.RUnlock()
-	fake.createDropletMutex.RLock()
-	defer fake.createDropletMutex.RUnlock()
-	fake.createIsolationSegmentMutex.RLock()
-	defer fake.createIsolationSegmentMutex.RUnlock()
-	fake.createOrganizationMutex.RLock()
-	defer fake.createOrganizationMutex.RUnlock()
-	fake.createOrganizationQuotaMutex.RLock()
-	defer fake.createOrganizationQuotaMutex.RUnlock()
-	fake.createPackageMutex.RLock()
-	defer fake.createPackageMutex.RUnlock()
-	fake.createRoleMutex.RLock()
-	defer fake.createRoleMutex.RUnlock()
-	fake.createRouteMutex.RLock()
-	defer fake.createRouteMutex.RUnlock()
-	fake.createRouteBindingMutex.RLock()
-	defer fake.createRouteBindingMutex.RUnlock()
-	fake.createSecurityGroupMutex.RLock()
-	defer fake.createSecurityGroupMutex.RUnlock()
-	fake.createServiceBrokerMutex.RLock()
-	defer fake.createServiceBrokerMutex.RUnlock()
-	fake.createServiceCredentialBindingMutex.RLock()
-	defer fake.createServiceCredentialBindingMutex.RUnlock()
-	fake.createServiceInstanceMutex.RLock()
-	defer fake.createServiceInstanceMutex.RUnlock()
-	fake.createSpaceMutex.RLock()
-	defer fake.createSpaceMutex.RUnlock()
-	fake.createSpaceQuotaMutex.RLock()
-	defer fake.createSpaceQuotaMutex.RUnlock()
-	fake.createUserMutex.RLock()
-	defer fake.createUserMutex.RUnlock()
-	fake.deleteApplicationMutex.RLock()
-	defer fake.deleteApplicationMutex.RUnlock()
-	fake.deleteApplicationProcessInstanceMutex.RLock()
-	defer fake.deleteApplicationProcessInstanceMutex.RUnlock()
-	fake.deleteBuildpackMutex.RLock()
-	defer fake.deleteBuildpackMutex.RUnlock()
-	fake.deleteDomainMutex.RLock()
-	defer fake.deleteDomainMutex.RUnlock()
-	fake.deleteIsolationSegmentMutex.RLock()
-	defer fake.deleteIsolationSegmentMutex.RUnlock()
-	fake.deleteIsolationSegmentOrganizationMutex.RLock()
-	defer fake.deleteIsolationSegmentOrganizationMutex.RUnlock()
-	fake.deleteOrganizationMutex.RLock()
-	defer fake.deleteOrganizationMutex.RUnlock()
-	fake.deleteOrganizationQuotaMutex.RLock()
-	defer fake.deleteOrganizationQuotaMutex.RUnlock()
-	fake.deleteOrphanedRoutesMutex.RLock()
-	defer fake.deleteOrphanedRoutesMutex.RUnlock()
-	fake.deleteRoleMutex.RLock()
-	defer fake.deleteRoleMutex.RUnlock()
-	fake.deleteRouteMutex.RLock()
-	defer fake.deleteRouteMutex.RUnlock()
-	fake.deleteRouteBindingMutex.RLock()
-	defer fake.deleteRouteBindingMutex.RUnlock()
-	fake.deleteSecurityGroupMutex.RLock()
-	defer fake.deleteSecurityGroupMutex.RUnlock()
-	fake.deleteServiceBrokerMutex.RLock()
-	defer fake.deleteServiceBrokerMutex.RUnlock()
-	fake.deleteServiceCredentialBindingMutex.RLock()
-	defer fake.deleteServiceCredentialBindingMutex.RUnlock()
-	fake.deleteServiceInstanceMutex.RLock()
-	defer fake.deleteServiceInstanceMutex.RUnlock()
-	fake.deleteServicePlanVisibilityMutex.RLock()
-	defer fake.deleteServicePlanVisibilityMutex.RUnlock()
-	fake.deleteSpaceMutex.RLock()
-	defer fake.deleteSpaceMutex.RUnlock()
-	fake.deleteSpaceQuotaMutex.RLock()
-	defer fake.deleteSpaceQuotaMutex.RUnlock()
-	fake.deleteUserMutex.RLock()
-	defer fake.deleteUserMutex.RUnlock()
-	fake.downloadDropletMutex.RLock()
-	defer fake.downloadDropletMutex.RUnlock()
-	fake.entitleIsolationSegmentToOrganizationsMutex.RLock()
-	defer fake.entitleIsolationSegmentToOrganizationsMutex.RUnlock()
-	fake.getAppFeatureMutex.RLock()
-	defer fake.getAppFeatureMutex.RUnlock()
-	fake.getApplicationByNameAndSpaceMutex.RLock()
-	defer fake.getApplicationByNameAndSpaceMutex.RUnlock()
-	fake.getApplicationDropletCurrentMutex.RLock()
-	defer fake.getApplicationDropletCurrentMutex.RUnlock()
-	fake.getApplicationEnvironmentMutex.RLock()
-	defer fake.getApplicationEnvironmentMutex.RUnlock()
-	fake.getApplicationManifestMutex.RLock()
-	defer fake.getApplicationManifestMutex.RUnlock()
-	fake.getApplicationProcessByTypeMutex.RLock()
-	defer fake.getApplicationProcessByTypeMutex.RUnlock()
-	fake.getApplicationProcessesMutex.RLock()
-	defer fake.getApplicationProcessesMutex.RUnlock()
-	fake.getApplicationRevisionsMutex.RLock()
-	defer fake.getApplicationRevisionsMutex.RUnlock()
-	fake.getApplicationRevisionsDeployedMutex.RLock()
-	defer fake.getApplicationRevisionsDeployedMutex.RUnlock()
-	fake.getApplicationRoutesMutex.RLock()
-	defer fake.getApplicationRoutesMutex.RUnlock()
-	fake.getApplicationTasksMutex.RLock()
-	defer fake.getApplicationTasksMutex.RUnlock()
-	fake.getApplicationsMutex.RLock()
-	defer fake.getApplicationsMutex.RUnlock()
-	fake.getBuildMutex.RLock()
-	defer fake.getBuildMutex.RUnlock()
-	fake.getBuildpacksMutex.RLock()
-	defer fake.getBuildpacksMutex.RUnlock()
-	fake.getDefaultDomainMutex.RLock()
-	defer fake.getDefaultDomainMutex.RUnlock()
-	fake.getDeploymentMutex.RLock()
-	defer fake.getDeploymentMutex.RUnlock()
-	fake.getDeploymentsMutex.RLock()
-	defer fake.getDeploymentsMutex.RUnlock()
-	fake.getDomainMutex.RLock()
-	defer fake.getDomainMutex.RUnlock()
-	fake.getDomainsMutex.RLock()
-	defer fake.getDomainsMutex.RUnlock()
-	fake.getDropletMutex.RLock()
-	defer fake.getDropletMutex.RUnlock()
-	fake.getDropletsMutex.RLock()
-	defer fake.getDropletsMutex.RUnlock()
-	fake.getEnvironmentVariableGroupMutex.RLock()
-	defer fake.getEnvironmentVariableGroupMutex.RUnlock()
-	fake.getEnvironmentVariablesByURLMutex.RLock()
-	defer fake.getEnvironmentVariablesByURLMutex.RUnlock()
-	fake.getEventsMutex.RLock()
-	defer fake.getEventsMutex.RUnlock()
-	fake.getFeatureFlagMutex.RLock()
-	defer fake.getFeatureFlagMutex.RUnlock()
-	fake.getFeatureFlagsMutex.RLock()
-	defer fake.getFeatureFlagsMutex.RUnlock()
-	fake.getInfoMutex.RLock()
-	defer fake.getInfoMutex.RUnlock()
-	fake.getIsolationSegmentMutex.RLock()
-	defer fake.getIsolationSegmentMutex.RUnlock()
-	fake.getIsolationSegmentOrganizationsMutex.RLock()
-	defer fake.getIsolationSegmentOrganizationsMutex.RUnlock()
-	fake.getIsolationSegmentsMutex.RLock()
-	defer fake.getIsolationSegmentsMutex.RUnlock()
-	fake.getNewApplicationProcessesMutex.RLock()
-	defer fake.getNewApplicationProcessesMutex.RUnlock()
-	fake.getOrganizationMutex.RLock()
-	defer fake.getOrganizationMutex.RUnlock()
-	fake.getOrganizationDefaultIsolationSegmentMutex.RLock()
-	defer fake.getOrganizationDefaultIsolationSegmentMutex.RUnlock()
-	fake.getOrganizationDomainsMutex.RLock()
-	defer fake.getOrganizationDomainsMutex.RUnlock()
-	fake.getOrganizationQuotaMutex.RLock()
-	defer fake.getOrganizationQuotaMutex.RUnlock()
-	fake.getOrganizationQuotasMutex.RLock()
-	defer fake.getOrganizationQuotasMutex.RUnlock()
-	fake.getOrganizationsMutex.RLock()
-	defer fake.getOrganizationsMutex.RUnlock()
-	fake.getPackageMutex.RLock()
-	defer fake.getPackageMutex.RUnlock()
-	fake.getPackageDropletsMutex.RLock()
-	defer fake.getPackageDropletsMutex.RUnlock()
-	fake.getPackagesMutex.RLock()
-	defer fake.getPackagesMutex.RUnlock()
-	fake.getProcessMutex.RLock()
-	defer fake.getProcessMutex.RUnlock()
-	fake.getProcessInstancesMutex.RLock()
-	defer fake.getProcessInstancesMutex.RUnlock()
-	fake.getProcessSidecarsMutex.RLock()
-	defer fake.getProcessSidecarsMutex.RUnlock()
-	fake.getProcessesMutex.RLock()
-	defer fake.getProcessesMutex.RUnlock()
-	fake.getRolesMutex.RLock()
-	defer fake.getRolesMutex.RUnlock()
-	fake.getRootMutex.RLock()
-	defer fake.getRootMutex.RUnlock()
-	fake.getRouteBindingsMutex.RLock()
-	defer fake.getRouteBindingsMutex.RUnlock()
-	fake.getRouteDestinationsMutex.RLock()
-	defer fake.getRouteDestinationsMutex.RUnlock()
-	fake.getRoutesMutex.RLock()
-	defer fake.getRoutesMutex.RUnlock()
-	fake.getRunningSecurityGroupsMutex.RLock()
-	defer fake.getRunningSecurityGroupsMutex.RUnlock()
-	fake.getSSHEnabledMutex.RLock()
-	defer fake.getSSHEnabledMutex.RUnlock()
-	fake.getSecurityGroupsMutex.RLock()
-	defer fake.getSecurityGroupsMutex.RUnlock()
-	fake.getServiceBrokersMutex.RLock()
-	defer fake.getServiceBrokersMutex.RUnlock()
-	fake.getServiceCredentialBindingDetailsMutex.RLock()
-	defer fake.getServiceCredentialBindingDetailsMutex.RUnlock()
-	fake.getServiceCredentialBindingsMutex.RLock()
-	defer fake.getServiceCredentialBindingsMutex.RUnlock()
-	fake.getServiceInstanceByNameAndSpaceMutex.RLock()
-	defer fake.getServiceInstanceByNameAndSpaceMutex.RUnlock()
-	fake.getServiceInstanceParametersMutex.RLock()
-	defer fake.getServiceInstanceParametersMutex.RUnlock()
-	fake.getServiceInstanceSharedSpacesMutex.RLock()
-	defer fake.getServiceInstanceSharedSpacesMutex.RUnlock()
-	fake.getServiceInstanceUsageSummaryMutex.RLock()
-	defer fake.getServiceInstanceUsageSummaryMutex.RUnlock()
-	fake.getServiceInstancesMutex.RLock()
-	defer fake.getServiceInstancesMutex.RUnlock()
-	fake.getServiceOfferingByGUIDMutex.RLock()
-	defer fake.getServiceOfferingByGUIDMutex.RUnlock()
-	fake.getServiceOfferingByNameAndBrokerMutex.RLock()
-	defer fake.getServiceOfferingByNameAndBrokerMutex.RUnlock()
-	fake.getServiceOfferingsMutex.RLock()
-	defer fake.getServiceOfferingsMutex.RUnlock()
-	fake.getServicePlanByGUIDMutex.RLock()
-	defer fake.getServicePlanByGUIDMutex.RUnlock()
-	fake.getServicePlanVisibilityMutex.RLock()
-	defer fake.getServicePlanVisibilityMutex.RUnlock()
-	fake.getServicePlansMutex.RLock()
-	defer fake.getServicePlansMutex.RUnlock()
-	fake.getServicePlansWithOfferingsMutex.RLock()
-	defer fake.getServicePlansWithOfferingsMutex.RUnlock()
-	fake.getServicePlansWithSpaceAndOrganizationMutex.RLock()
-	defer fake.getServicePlansWithSpaceAndOrganizationMutex.RUnlock()
-	fake.getSpaceFeatureMutex.RLock()
-	defer fake.getSpaceFeatureMutex.RUnlock()
-	fake.getSpaceIsolationSegmentMutex.RLock()
-	defer fake.getSpaceIsolationSegmentMutex.RUnlock()
-	fake.getSpaceManifestDiffMutex.RLock()
-	defer fake.getSpaceManifestDiffMutex.RUnlock()
-	fake.getSpaceQuotaMutex.RLock()
-	defer fake.getSpaceQuotaMutex.RUnlock()
-	fake.getSpaceQuotasMutex.RLock()
-	defer fake.getSpaceQuotasMutex.RUnlock()
-	fake.getSpacesMutex.RLock()
-	defer fake.getSpacesMutex.RUnlock()
-	fake.getStacksMutex.RLock()
-	defer fake.getStacksMutex.RUnlock()
-	fake.getStagingSecurityGroupsMutex.RLock()
-	defer fake.getStagingSecurityGroupsMutex.RUnlock()
-	fake.getTaskMutex.RLock()
-	defer fake.getTaskMutex.RUnlock()
-	fake.getUserMutex.RLock()
-	defer fake.getUserMutex.RUnlock()
-	fake.getUsersMutex.RLock()
-	defer fake.getUsersMutex.RUnlock()
-	fake.makeRequestSendReceiveRawMutex.RLock()
-	defer fake.makeRequestSendReceiveRawMutex.RUnlock()
-	fake.mapRouteMutex.RLock()
-	defer fake.mapRouteMutex.RUnlock()
-	fake.moveRouteMutex.RLock()
-	defer fake.moveRouteMutex.RUnlock()
-	fake.pollJobMutex.RLock()
-	defer fake.pollJobMutex.RUnlock()
-	fake.pollJobForStateMutex.RLock()
-	defer fake.pollJobForStateMutex.RUnlock()
-	fake.pollJobToEventStreamMutex.RLock()
-	defer fake.pollJobToEventStreamMutex.RUnlock()
-	fake.purgeServiceOfferingMutex.RLock()
-	defer fake.purgeServiceOfferingMutex.RUnlock()
-	fake.resourceMatchMutex.RLock()
-	defer fake.resourceMatchMutex.RUnlock()
-	fake.rootResponseMutex.RLock()
-	defer fake.rootResponseMutex.RUnlock()
-	fake.setApplicationDropletMutex.RLock()
-	defer fake.setApplicationDropletMutex.RUnlock()
-	fake.sharePrivateDomainToOrgsMutex.RLock()
-	defer fake.sharePrivateDomainToOrgsMutex.RUnlock()
-	fake.shareRouteMutex.RLock()
-	defer fake.shareRouteMutex.RUnlock()
-	fake.shareServiceInstanceToSpacesMutex.RLock()
-	defer fake.shareServiceInstanceToSpacesMutex.RUnlock()
-	fake.targetCFMutex.RLock()
-	defer fake.targetCFMutex.RUnlock()
-	fake.unbindSecurityGroupRunningSpaceMutex.RLock()
-	defer fake.unbindSecurityGroupRunningSpaceMutex.RUnlock()
-	fake.unbindSecurityGroupStagingSpaceMutex.RLock()
-	defer fake.unbindSecurityGroupStagingSpaceMutex.RUnlock()
-	fake.unmapRouteMutex.RLock()
-	defer fake.unmapRouteMutex.RUnlock()
-	fake.unsetSpaceQuotaMutex.RLock()
-	defer fake.unsetSpaceQuotaMutex.RUnlock()
-	fake.unsharePrivateDomainFromOrgMutex.RLock()
-	defer fake.unsharePrivateDomainFromOrgMutex.RUnlock()
-	fake.unshareRouteMutex.RLock()
-	defer fake.unshareRouteMutex.RUnlock()
-	fake.unshareServiceInstanceFromSpaceMutex.RLock()
-	defer fake.unshareServiceInstanceFromSpaceMutex.RUnlock()
-	fake.updateAppFeatureMutex.RLock()
-	defer fake.updateAppFeatureMutex.RUnlock()
-	fake.updateApplicationMutex.RLock()
-	defer fake.updateApplicationMutex.RUnlock()
-	fake.updateApplicationApplyManifestMutex.RLock()
-	defer fake.updateApplicationApplyManifestMutex.RUnlock()
-	fake.updateApplicationEnvironmentVariablesMutex.RLock()
-	defer fake.updateApplicationEnvironmentVariablesMutex.RUnlock()
-	fake.updateApplicationNameMutex.RLock()
-	defer fake.updateApplicationNameMutex.RUnlock()
-	fake.updateApplicationRestartMutex.RLock()
-	defer fake.updateApplicationRestartMutex.RUnlock()
-	fake.updateApplicationStartMutex.RLock()
-	defer fake.updateApplicationStartMutex.RUnlock()
-	fake.updateApplicationStopMutex.RLock()
-	defer fake.updateApplicationStopMutex.RUnlock()
-	fake.updateBuildpackMutex.RLock()
-	defer fake.updateBuildpackMutex.RUnlock()
-	fake.updateDestinationMutex.RLock()
-	defer fake.updateDestinationMutex.RUnlock()
-	fake.updateEnvironmentVariableGroupMutex.RLock()
-	defer fake.updateEnvironmentVariableGroupMutex.RUnlock()
-	fake.updateFeatureFlagMutex.RLock()
-	defer fake.updateFeatureFlagMutex.RUnlock()
-	fake.updateOrganizationMutex.RLock()
-	defer fake.updateOrganizationMutex.RUnlock()
-	fake.updateOrganizationDefaultIsolationSegmentRelationshipMutex.RLock()
-	defer fake.updateOrganizationDefaultIsolationSegmentRelationshipMutex.RUnlock()
-	fake.updateOrganizationQuotaMutex.RLock()
-	defer fake.updateOrganizationQuotaMutex.RUnlock()
-	fake.updateProcessMutex.RLock()
-	defer fake.updateProcessMutex.RUnlock()
-	fake.updateResourceMetadataMutex.RLock()
-	defer fake.updateResourceMetadataMutex.RUnlock()
-	fake.updateRouteMutex.RLock()
-	defer fake.updateRouteMutex.RUnlock()
-	fake.updateSecurityGroupMutex.RLock()
-	defer fake.updateSecurityGroupMutex.RUnlock()
-	fake.updateSecurityGroupRunningSpaceMutex.RLock()
-	defer fake.updateSecurityGroupRunningSpaceMutex.RUnlock()
-	fake.updateSecurityGroupStagingSpaceMutex.RLock()
-	defer fake.updateSecurityGroupStagingSpaceMutex.RUnlock()
-	fake.updateServiceBrokerMutex.RLock()
-	defer fake.updateServiceBrokerMutex.RUnlock()
-	fake.updateServiceInstanceMutex.RLock()
-	defer fake.updateServiceInstanceMutex.RUnlock()
-	fake.updateServicePlanVisibilityMutex.RLock()
-	defer fake.updateServicePlanVisibilityMutex.RUnlock()
-	fake.updateSpaceMutex.RLock()
-	defer fake.updateSpaceMutex.RUnlock()
-	fake.updateSpaceApplyManifestMutex.RLock()
-	defer fake.updateSpaceApplyManifestMutex.RUnlock()
-	fake.updateSpaceFeatureMutex.RLock()
-	defer fake.updateSpaceFeatureMutex.RUnlock()
-	fake.updateSpaceIsolationSegmentRelationshipMutex.RLock()
-	defer fake.updateSpaceIsolationSegmentRelationshipMutex.RUnlock()
-	fake.updateSpaceQuotaMutex.RLock()
-	defer fake.updateSpaceQuotaMutex.RUnlock()
-	fake.updateTaskCancelMutex.RLock()
-	defer fake.updateTaskCancelMutex.RUnlock()
-	fake.uploadBitsPackageMutex.RLock()
-	defer fake.uploadBitsPackageMutex.RUnlock()
-	fake.uploadBuildpackMutex.RLock()
-	defer fake.uploadBuildpackMutex.RUnlock()
-	fake.uploadDropletBitsMutex.RLock()
-	defer fake.uploadDropletBitsMutex.RUnlock()
-	fake.uploadPackageMutex.RLock()
-	defer fake.uploadPackageMutex.RUnlock()
-	fake.whoAmIMutex.RLock()
-	defer fake.whoAmIMutex.RUnlock()
 	copiedInvocations := map[string][][]interface{}{}
 	for key, value := range fake.invocations {
 		copiedInvocations[key] = value

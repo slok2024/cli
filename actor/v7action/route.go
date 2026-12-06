@@ -21,6 +21,7 @@ type RouteSummary struct {
 	resources.Route
 	AppNames            []string
 	AppProtocols        []string
+	AppPorts            []string
 	DomainName          string
 	SpaceName           string
 	ServiceInstanceName string
@@ -279,9 +280,13 @@ func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, 
 		var appNames []string
 
 		protocolSet := map[string]bool{}
+		portSet := map[int]bool{}
 		for _, destination := range route.Destinations {
 			appNames = append(appNames, appNamesByGUID[destination.App.GUID])
 			protocolSet[destination.Protocol] = true
+			if destination.Port > 0 {
+				portSet[destination.Port] = true
+			}
 		}
 
 		var appProtocols []string
@@ -293,10 +298,20 @@ func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, 
 			sort.Strings(appProtocols)
 		}
 
+		var appPorts []string
+		if len(portSet) > 0 {
+			appPorts = make([]string, 0, len(portSet))
+			for key := range portSet {
+				appPorts = append(appPorts, strconv.Itoa(key))
+			}
+			sort.Strings(appPorts)
+		}
+
 		routeSummaries = append(routeSummaries, RouteSummary{
 			Route:               route,
 			AppNames:            appNames,
 			AppProtocols:        appProtocols,
+			AppPorts:            appPorts,
 			SpaceName:           spaceNamesByGUID[route.SpaceGUID],
 			DomainName:          getDomainName(route.URL, route.Host, route.Path, route.Port),
 			ServiceInstanceName: serviceInstanceNameByRouteGUID[route.GUID],
@@ -397,8 +412,8 @@ func (actor Actor) GetRouteByAttributes(domain resources.Domain, hostname string
 	return routes[0], Warnings(ccWarnings), nil
 }
 
-func (actor Actor) MapRoute(routeGUID string, appGUID string, destinationProtocol string) (Warnings, error) {
-	warnings, err := actor.CloudControllerClient.MapRoute(routeGUID, appGUID, destinationProtocol)
+func (actor Actor) MapRoute(routeGUID string, appGUID string, destinationProtocol string, destinationPort int) (Warnings, error) {
+	warnings, err := actor.CloudControllerClient.MapRoute(routeGUID, appGUID, destinationProtocol, destinationPort)
 	return Warnings(warnings), err
 }
 
@@ -443,6 +458,24 @@ func (actor Actor) GetApplicationRoutes(appGUID string) ([]resources.Route, Warn
 func (actor Actor) MoveRoute(routeGUID string, spaceGUID string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.MoveRoute(routeGUID, spaceGUID)
 	return Warnings(warnings), err
+}
+
+// GetRoutesByDomain gets routes for a domain with optional hostname and path filters.
+func (actor Actor) GetRoutesByDomain(domainGUID, hostname, path string) ([]resources.Route, Warnings, error) {
+	queries := []ccv3.Query{
+		{Key: ccv3.DomainGUIDFilter, Values: []string{domainGUID}},
+	}
+
+	if hostname != "" {
+		queries = append(queries, ccv3.Query{Key: ccv3.HostsFilter, Values: []string{hostname}})
+	}
+
+	if path != "" {
+		queries = append(queries, ccv3.Query{Key: ccv3.PathsFilter, Values: []string{path}})
+	}
+
+	routes, warnings, err := actor.CloudControllerClient.GetRoutes(queries...)
+	return routes, Warnings(warnings), err
 }
 
 func getDomainName(fullURL, host, path string, port int) string {
